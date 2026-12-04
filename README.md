@@ -147,3 +147,9 @@ Student-Performance-Analysis/
 The findings describe patterns and relationships in the available dataset. They do not prove that one factor causes a change in student performance.
 
 This project is developed for academic and educational purposes.
+## Team Members
+
+1. Rama Nikhita
+2. Sunandini
+3. Kanam Chandu
+4. Mineesh
