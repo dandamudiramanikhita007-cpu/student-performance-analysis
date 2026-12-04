@@ -1,0 +1,111 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Records | Student Analytics{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <span class="tag">STUDENT DATABASE</span>
+    <h1>Student Academic Records</h1>
+    <p>Explore student grades, study time and academic information.</p>
+</section>
+
+
+<section class="records-section">
+
+    <form method="GET" action="{{ url_for('students') }}" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by school, gender or age..."
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+        <a href="{{ url_for('students') }}" class="clear-search">Clear</a>
+    </form>
+
+    <div class="records-heading">
+
+        <div>
+            <h2>Student Records</h2>
+            <p>
+    {% if search %}
+        Search results for "{{ search }}".
+    {% else %}
+        Showing the top 50 students based on final grades.
+    {% endif %}
+</p>
+        </div>
+
+        <span class="record-count">
+            {{ student_records|length }} Records
+        </span>
+    </div>
+
+    <div class="table-container">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>School</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Study Time</th>
+                    <th>Failures</th>
+                    <th>Absences</th>
+                    <th>G1</th>
+                    <th>G2</th>
+                    <th>G3</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in student_records %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ student['school'] }}</td>
+                    <td>{{ student['sex'] }}</td>
+                    <td>{{ student['age'] }}</td>
+                   <td>
+    {% if student['studytime'] == 1 %}
+        Less than 2 hours
+    {% elif student['studytime'] == 2 %}
+        2–5 hours
+    {% elif student['studytime'] == 3 %}
+        5–10 hours
+    {% else %}
+        More than 10 hours
+    {% endif %}
+</td>
+                    <td>{{ student['failures'] }}</td>
+                    <td>{{ student['absences'] }}</td>
+                    <td>{{ student['G1'] }}</td>
+                    <td>{{ student['G2'] }}</td>
+                    <td><strong>{{ student['G3'] }}</strong></td>
+
+                    <td>
+                        {% if student['G3'] >= 10 %}
+                            <span class="result-pass">Passed</span>
+                        {% else %}
+                            <span class="result-fail">Failed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="11">No student records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p class="table-note">
+        Passing grade: 10 or above out of 20.
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student Analytics{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <span class="tag">PERFORMANCE OVERVIEW</span>
+    <h1>Student Performance Dashboard</h1>
+    <p>
+        Explore academic results, performance patterns
+        and important student statistics.
+    </p>
+</section>
+
+<!-- Statistics Cards -->
+<section class="stats-grid">
+
+    <div class="stat-card purple">
+        <div class="stat-icon">🎓</div>
+        <p>Total Students</p>
+        <h2>{{ total_students }}</h2>
+        <span>Student records analyzed</span>
+    </div>
+
+    <div class="stat-card blue">
+        <div class="stat-icon">📊</div>
+        <p>Average Final Grade</p>
+        <h2>{{ average_grade }}</h2>
+        <span>Out of 20 marks</span>
+    </div>
+
+    <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <p>Passed Students</p>
+        <h2>{{ pass_count }}</h2>
+        <span>{{ pass_percentage }}% pass percentage</span>
+    </div>
+
+    <div class="stat-card orange">
+        <div class="stat-icon">📉</div>
+        <p>Failed Students</p>
+        <h2>{{ fail_count }}</h2>
+        <span>{{ fail_percentage }}% fail percentage</span>
+    </div>
+
+</section>
+
+<!-- Charts Section -->
+<section class="charts-section">
+
+    <div class="section-heading">
+        <span class="tag">DATA VISUALIZATION</span>
+        <h2>Academic Performance Insights</h2>
+        <p>Visual analysis of student academic records.</p>
+    </div>
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+            <h3>Final Grade Distribution</h3>
+            <p>Distribution of students across final grades.</p>
+            <img
+                src="{{ url_for('static', filename='charts/grade_distribution.png') }}"
+                alt="Final grade distribution chart">
+        </div>
+
+        <div class="chart-card">
+            <h3>Study Time vs Performance</h3>
+            <p>Average final grades across study-time categories.</p>
+            <img
+                src="{{ url_for('static', filename='charts/study_time_performance.png') }}"
+                alt="Study time performance chart">
+        </div>
+
+        <div class="chart-card">
+            <h3>Absences vs Performance</h3>
+            <p>Relationship between student absences and final grades.</p>
+            <img
+                src="{{ url_for('static', filename='charts/absences_performance.png') }}"
+                alt="Absences performance chart">
+        </div>
+
+        <div class="chart-card">
+            <h3>Previous Failures vs Performance</h3>
+            <p>Average grades based on previous failures.</p>
+            <img
+                src="{{ url_for('static', filename='charts/failures_performance.png') }}"
+                alt="Previous failures performance chart">
+        </div>
+
+        <div class="chart-card chart-wide">
+            <h3>Pass and Fail Distribution</h3>
+            <p>Percentage of students who passed and failed.</p>
+            <img
+                src="{{ url_for('static', filename='charts/pass_fail_distribution.png') }}"
+                alt="Pass and fail distribution chart">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Key Insights -->
+<section class="insights-section">
+
+    <div class="section-heading">
+        <span class="tag">KEY FINDINGS</span>
+        <h2>What Does the Data Tell Us?</h2>
+    </div>
+
+    <div class="insights-grid">
+
+        <div class="insight-card">
+            <span>📚</span>
+            <h3>Study Time</h3>
+            <p>
+                Study-time category 3 has the highest average
+                final grade of 11.40.
+            </p>
+        </div>
+
+        <div class="insight-card">
+            <span>🎯</span>
+            <h3>Academic Performance</h3>
+            <p>
+                The overall average final grade is 10.42
+                out of 20.
+            </p>
+        </div>
+
+        <div class="insight-card">
+            <span>📉</span>
+            <h3>Previous Failures</h3>
+            <p>
+                Students with more previous failures show
+                lower average final grades in this dataset.
+            </p>
+        </div>
+
+    </div>
+
+    <p class="note">
+        Note: A passing grade is defined as 10 or above out of 20.
+        These findings describe associations in the dataset
+        and do not establish cause and effect.
+    </p>
+
+</section>
+
+{% endblock %}

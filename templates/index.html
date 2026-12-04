@@ -1,0 +1,131 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Student Analytics{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">ACADEMIC DATA ANALYTICS</span>
+
+        <h1>Understand Student Performance Through Data</h1>
+
+        <p>
+            Explore student academic results, discover performance
+            patterns and understand how study habits and previous
+            failures relate to academic achievement.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('dashboard') }}" class="btn-primary">
+                Explore Dashboard →
+            </a>
+
+            <a href="#about" class="btn-secondary">
+                Learn More
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card">
+            <span class="visual-icon">🎓</span>
+            <h2>395</h2>
+            <p>Student Records</p>
+        </div>
+
+        <div class="visual-card">
+            <span class="visual-icon">📈</span>
+            <h2>67.09%</h2>
+            <p>Pass Percentage</p>
+        </div>
+
+        <div class="visual-card">
+            <span class="visual-icon">⭐</span>
+            <h2>10.42</h2>
+            <p>Average Final Grade</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="section-heading">
+        <span class="tag">ABOUT THE PROJECT</span>
+        <h2>Making Academic Data Meaningful</h2>
+        <p>
+            This project analyzes student academic performance
+            using Python, SQL and data visualization techniques.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🧹</div>
+            <h3>Data Cleaning</h3>
+            <p>
+                Preparing student records by checking missing values,
+                duplicates and unusual data.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Data Analysis</h3>
+            <p>
+                Studying grades, study time, previous failures
+                and other academic factors.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🗄️</div>
+            <h3>SQL Database</h3>
+            <p>
+                Storing student records and retrieving useful
+                information using SQL queries.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Visualization</h3>
+            <p>
+                Presenting academic performance through
+                charts and graphs.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="dataset-section">
+    <div>
+        <span class="tag">OUR DATASET</span>
+        <h2>Student Performance Dataset</h2>
+        <p>
+            The project uses the Student Performance dataset
+            from the UCI Machine Learning Repository.
+        </p>
+    </div>
+
+    <div class="dataset-info">
+        <div>
+            <h3>395</h3>
+            <p>Student Records</p>
+        </div>
+
+        <div>
+            <h3>33</h3>
+            <p>Data Columns</p>
+        </div>
+
+        <div>
+            <h3>20</h3>
+            <p>Maximum Final Grade</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

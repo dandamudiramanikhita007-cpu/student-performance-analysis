@@ -1,0 +1,224 @@
+
+{% extends "base.html" %}
+
+{% block title %}SQL Insights | Student Analytics{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<section class="dashboard-header">
+    <span class="tag">DATABASE ANALYSIS</span>
+    <h1>Student Performance Insights</h1>
+    <p>Explore important findings retrieved directly from the SQLite database using SQL queries.</p>
+</section>
+
+<section class="insights-section">
+
+    <!-- PASS AND FAIL STATISTICS -->
+    <div class="section-heading">
+        <span class="tag">PASS AND FAIL ANALYSIS</span>
+        <h2>Academic Results</h2>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <p>Passed Students</p>
+            <h2>{{ passed }}</h2>
+            <span>Final grade 10 or above</span>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-icon">📉</div>
+            <p>Failed Students</p>
+            <h2>{{ failed }}</h2>
+            <span>Final grade below 10</span>
+        </div>
+
+    </div>
+
+    <!-- INTERACTIVE CHARTS -->
+    <section class="charts-section">
+
+        <div class="section-heading">
+            <span class="tag">INTERACTIVE VISUALIZATION</span>
+            <h2>Performance Analytics</h2>
+            <p>Explore student performance through interactive charts.</p>
+        </div>
+
+        <div class="charts-grid">
+
+            <div class="chart-card">
+                <h3>Gender-wise Performance</h3>
+                <canvas id="genderChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Study Time vs Performance</h3>
+                <canvas id="studyChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Previous Failures Analysis</h3>
+                <canvas id="failureChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Pass and Fail Distribution</h3>
+                <canvas id="passFailChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GENDER-WISE PERFORMANCE -->
+    <div class="section-heading">
+        <span class="tag">PERFORMANCE COMPARISON</span>
+        <h2>Gender-wise Performance</h2>
+    </div>
+
+    <div class="table-container insight-table">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Gender</th>
+                    <th>Average Final Grade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in gender_data %}
+                <tr>
+                    <td>
+                        {% if row['sex'] == 'F' %}
+                            Female
+                        {% else %}
+                            Male
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ row['average_grade'] }}</strong> / 20</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- STUDY TIME ANALYSIS -->
+    <div class="section-heading">
+        <span class="tag">STUDY HABITS</span>
+        <h2>Study Time vs Average Grade</h2>
+    </div>
+
+    <div class="table-container insight-table">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Study Time</th>
+                    <th>Average Final Grade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in study_data %}
+                <tr>
+                    <td>
+                        {% if row['studytime'] == 1 %}
+                            Less than 2 hours
+                        {% elif row['studytime'] == 2 %}
+                            2–5 hours
+                        {% elif row['studytime'] == 3 %}
+                            5–10 hours
+                        {% else %}
+                            More than 10 hours
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ row['average_grade'] }}</strong> / 20</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PREVIOUS FAILURES ANALYSIS -->
+    <div class="section-heading">
+        <span class="tag">ACADEMIC HISTORY</span>
+        <h2>Previous Failures vs Average Grade</h2>
+    </div>
+
+    <div class="table-container insight-table">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Number of Previous Failures</th>
+                    <th>Average Final Grade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in failure_data %}
+                <tr>
+                    <td>{{ row['failures'] }}</td>
+                    <td><strong>{{ row['average_grade'] }}</strong> / 20</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TOP STUDENTS -->
+    <div class="section-heading">
+        <span class="tag">TOP PERFORMERS</span>
+        <h2>Top 5 Student Records</h2>
+    </div>
+
+    <div class="table-container insight-table">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>School</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Final Grade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in top_students %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ student['school'] }}</td>
+                    <td>{{ student['sex'] }}</td>
+                    <td>{{ student['age'] }}</td>
+                    <td><strong>{{ student['G3'] }}</strong> / 20</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- NOTE -->
+    <p class="note">
+        Note: These results describe patterns in the dataset.
+        They do not establish cause and effect.
+    </p>
+
+</section>
+
+<!-- DATA FOR JAVASCRIPT CHARTS -->
+<script id="insights-data" type="application/json">
+{
+    "genderLabels": {{ gender_labels | tojson }},
+    "genderValues": {{ gender_values | tojson }},
+    "studyLabels": {{ study_labels | tojson }},
+    "studyValues": {{ study_values | tojson }},
+    "failureLabels": {{ failure_labels | tojson }},
+    "failureValues": {{ failure_values | tojson }},
+    "passCount": {{ passed | tojson }},
+    "failCount": {{ failed | tojson }}
+}
+</script>
+
+{% endblock %}
